@@ -142,7 +142,7 @@ def videoid(url):
                 plt.figure(figsize=(8, 5))
                 plt.show()
                 max_results = 100
-                parameters = {'part': 'snippet', 'key': 'AIzaSyBUTej0SbrOzBTcg73p3sJoU6MdjcLH5GI', 'videoId': vid_id,
+                parameters = {'part': 'snippet', 'key': '', 'videoId': vid_id,
                               'textFormat': 'plainText', 'max_results': max_results}
                 url = "https://www.googleapis.com/youtube/v3/commentThreads"
                 resp = requests.get(url, params=parameters)
