@@ -142,7 +142,10 @@ def videoid(url):
                 plt.figure(figsize=(8, 5))
                 plt.show()
                 max_results = 100
-                parameters = {'part': 'snippet', 'key': 'AIza...', 'videoId': vid_id,
+                API_KEY1 = os.getenv("API_Key")
+                if not API_KEY1:
+                    raise RuntimeError('API_KEY not set')
+                parameters = {'part': 'snippet', 'key': API_KEY1, 'videoId': vid_id,
                               'textFormat': 'plainText', 'max_results': max_results}
                 url = "https://www.googleapis.com/youtube/v3/commentThreads"
                 resp = requests.get(url, params=parameters)
@@ -220,7 +223,10 @@ def videoid(url):
                 plt.show()
                 url = "https://www.googleapis.com/youtube/v3/commentThreads"
                 max_results = 100
-                parameters = {'part': 'snippet', 'key': 'AIza...', 'videoId': vid_id,
+                API_KEY= os.getenv("API_Key")
+                if not API_KEY:
+                    raise RuntimeError('API_KEY not set')
+                parameters = {'part': 'snippet', 'key': API_KEY, 'videoId': vid_id,
                               'textFormat': 'plainText', 'max_results': max_results}
                 resp = requests.get(url, params=parameters)
                 comments = []
