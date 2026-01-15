@@ -1,0 +1,51 @@
+YouTube Sentiment Analysis Pipeline (Initial Phase)
+
+This project performs sentiment analysis on YouTube video transcripts and comments by web-scraping data using the YouTube Data API and applying deep-learning NLP models.
+The pipeline extracts transcripts and comments from a g iven YouTube video URL, processes the text, and classifies the overall sentiment as positive, neutral, or negative.
+
+Models Used
+
+The following pretrained transformer-based models are used for sentiment classification:
+
+⦁	cardiffnlp/twitter-xlm-roberta-base-sentiment
+⦁	nlptown/bert-base-multilingual-uncased-sentiment
+
+These models support multilingual sentiment analysis, including English and Hindi content.
+
+How the Pipeline Works
+
+⦁	Takes one YouTube video URL at a time
+⦁	Extracts the video ID and fetches:
+⦁	Video transcripts
+⦁	Video comments (via YouTube API key)
+⦁	Cleans and preprocesses the text
+⦁	Runs sentiment analysis using deep-learning models
+⦁	Model outputs are received as nested lists of dictionaries, containing:
+⦁	Sentiment label (positive, neutral, negative)
+⦁	Confidence score (probability)
+⦁	Results are converted into a Pandas DataFrame
+⦁	Basic statistics such as:
+⦁	Frequency
+⦁	Mean sentiment score
+⦁	Weightages and percentages
+⦁	are computed
+⦁	Final sentiment distribution is visualized using bar charts
+
+Usage Notes
+
+⦁	The code currently accepts one YouTube video URL at a time
+⦁	The URL must contain you.tube (shortened URL format)
+⦁	Using the full youtube.com URL may cause the code to break
+⦁	A valid YouTube Data API key is required and should be stored securely (e.g., via environment variables)
+
+Limitations
+
+⦁	The pipeline currently struggles with very long videos
+⦁	Processing time can increase significantly for large transcripts
+⦁	Further optimization and batching are needed for scalability
+
+Future Improvements
+
+⦁	Support for longer videos with optimized token handling
+⦁	Improved runtime efficiency
+⦁	Additional content analysis (topics, emotions, engagement patterns)
